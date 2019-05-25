@@ -1,5 +1,3 @@
-Welcome to the ga_course wiki!
-
 INTRODUCTION
 
 In this project, I will proceed by re-analyzing their data in a similar way as the authors did on the original study, and re-evaluating their biological conclusions.
@@ -13,6 +11,8 @@ OVERVIEW:
 5.
 6.
 7.
+
+Figure 1​ . Diagram representing input/output workflow
 
 TIMING:
 
