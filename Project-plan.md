@@ -12,6 +12,8 @@ OVERVIEW:
 6.
 7.
 
+![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/Analysis_Overview.png)
+
 Figure 1​ . Diagram representing input/output workflow
 
 TIMING:
