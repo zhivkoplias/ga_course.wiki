@@ -1,8 +1,8 @@
-INTRODUCTION
+**INTRODUCTION**
 
 In this project, I will proceed by re-analyzing their data in a similar way as the authors did on the original study, and re-evaluating their biological conclusions. Let's dot it!
 
-Project Plan Outline:
+**Project Plan Outline:**
 
 1. 29/03/19: Download data, Finish project plan draft.
 2. 04/04/19: Quality control of raw data: 1) Genomic - Illumina, Oxford Nanopore, Pacbio 2) RNA-Seq (Illumina) 3) Tn-Seq (Illumina).
