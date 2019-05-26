@@ -1,0 +1,3 @@
+![](https://github.com/zhivkoplias/ga_course/blob/master/synteny/syntheny020519.png)
+
+Synteny conclusion: as we see all annotated genes are present in the same order in chromosome and plasmids. The reason why there are inversions displayed is that our sequence assembly starts in different position in comparison to reference. The same about plasmids, in our sequence they are just in different order.
