@@ -2,7 +2,7 @@ With bowtie2
 
 For all six samples:
 
-`12628611 reads; of these:`
+`12628611 reads; of these:\n
   `12628611 (100.00%) were paired; of these:`
     `1524397 (12.07%) aligned concordantly 0 times`
     `10935663 (86.59%) aligned concordantly exactly 1 time`
