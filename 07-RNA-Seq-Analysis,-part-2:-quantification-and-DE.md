@@ -24,3 +24,7 @@ differential expression analysis. Why not? What can you still tell from the data
 _A comparative analysis of the E745 transcriptome during growth in BHI and in human serum, showed that 860 genes exhibited significantly (q < 0.001 and a fold change in expression of >2 or <0.5 between cultures grown in BHI versus heat-inactivated serum) different expression between these conditions (Additional file 4)._
 
 I found 832, 702 go down, 130 go up 
+
+_We identified 37 genes that significantly contributed to growth of E745 in human serum_
+
+I found 31, 16 go up, 15 go down (we need down)
