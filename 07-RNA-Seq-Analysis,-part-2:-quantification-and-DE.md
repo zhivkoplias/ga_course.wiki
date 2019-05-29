@@ -27,4 +27,4 @@ I found 832, 702 go down, 130 go up
 
 _We identified 37 genes that significantly contributed to growth of E745 in human serum_
 
-I found 31, 16 go up, 15 go down (we need down)
+I found 31 (27 with significant LogFoldChange), 16 go up, 15 go down (these are essential ones)
