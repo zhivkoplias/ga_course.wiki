@@ -1,9 +1,19 @@
+**FASTQ file questions**
+
 - What is the structure of a FASTQ file?
 - How is the quality of the data stored in the FASTQ files? How are paired reads
 identified?
 - How is the quality of your data?
 - What can generate the issues you observe in your data? Can these cause any
 problems during subsequent analyses?
+
+**Trimmomatic questions**
+
+To think about:
+- How many reads have been discarded after trimming?
+- How can this affect your future analyses and results?
+- How is the quality of your data after trimming?
+- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
 
 
