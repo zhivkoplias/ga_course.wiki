@@ -240,7 +240,9 @@ For transcript quantification I will use Htseq:
     `htseq-count $i PROKKA_04122019.gtf -f bam -t CDS > ~/ga_course/htseq_counting/$i_htseq_out.txt`
 `done`
 
-Now it's time to finish with #### Differential-expression-analysis
+Now it's time to finish with...
+
+#### Differential-expression-analysis
 
 
 
