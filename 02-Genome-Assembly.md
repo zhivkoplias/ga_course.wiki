@@ -45,19 +45,19 @@ All these questions are answered below.
 
 Let's start with assembling Pacbio reads with Canu:
 
-`canu -d canu_030419_non_corrected -p 030419_non_corrected genomeSize=3.3M -pacbio-raw PacBio/*.fasta.gz` ` `
+`canu -d canu_030419_non_corrected -p 030419_non_corrected genomeSize=3.3M -pacbio-raw PacBio/*.fasta.gz`
 
- `| tigID | tigLen | coordType | covStat | coverage | tigClass | sugReptsugCirc | numChildren | `
- `| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | --------- | --------- |`
- `| 1 | 2773605 | ungapped | 3036.76 | 38.72 | contig | no | yes | 13045 | `
- `| 25 | 40017 | ungapped | 39.22 | 31.11 | contig | no | yes | 158 | `
- `| 26 | 28297 | ungapped | 66.80 | 13.97 | contig | no | no | 51 | `
- `| 29 | 9976 | ungapped | 16.50 | 2.99 | contig | no | no | 5 | `
- `| 30 | 11396 | ungapped | 11.41 | 5.71 | contig | no | no | 9 | `
- `| 31 | 9536 | ungapped | 2.90 | 3.57 | contig | no | no | 4 | `
- `| 33 | 26278 | ungapped | 63.60 | 6.24 | contig | no | no | 20 | `
- `| 72 | 6731 | ungapped | 0.00 | 1.00 | unassm | no | no | 1 | `
- `| 73 | 6969 | ungapped | 0.00 | 1.00 | unassm | no | no | 1 | `
+ | tigID | tigLen | coordType | covStat | coverage | tigClass | sugReptsugCirc | numChildren | 
+ | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | --------- | --------- |
+ | 1 | 2773605 | ungapped | 3036.76 | 38.72 | contig | no | yes | 13045 | 
+ | 25 | 40017 | ungapped | 39.22 | 31.11 | contig | no | yes | 158 | 
+ | 26 | 28297 | ungapped | 66.80 | 13.97 | contig | no | no | 51 | 
+ | 29 | 9976 | ungapped | 16.50 | 2.99 | contig | no | no | 5 | 
+ | 30 | 11396 | ungapped | 11.41 | 5.71 | contig | no | no | 9 | 
+ | 31 | 9536 | ungapped | 2.90 | 3.57 | contig | no | no | 4 | 
+ | 33 | 26278 | ungapped | 63.60 | 6.24 | contig | no | no | 20 | 
+ | 72 | 6731 | ungapped | 0.00 | 1.00 | unassm | no | no | 1 | 
+ | 73 | 6969 | ungapped | 0.00 | 1.00 | unassm | no | no | 1 | 
 
 
 It's not bad, we got 9 ungapped contigs. However, as we remember quality of Pacbio reads is quite low (usually 90%), so we need to improve it with Illumina reads (usually >99.9%). For that we first need to align these reads to the preliminary Canu assembly.
