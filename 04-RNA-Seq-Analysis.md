@@ -95,6 +95,7 @@ Read mapping consist of three steps: mapping reads on reference and creation of 
         `27013 (9.37%) aligned exactly 1 time`
         `40201 (13.94%) aligned >1 times`
 `99.12% overall alignment rate`
+
 `12642446 reads; of these:`
   `12642446 (100.00%) were paired; of these:`
     `1315197 (10.40%) aligned concordantly 0 times`
@@ -110,6 +111,7 @@ Read mapping consist of three steps: mapping reads on reference and creation of 
         `25616 (8.98%) aligned exactly 1 time`
         `33834 (11.86%) aligned >1 times`
 `99.11% overall alignment rate`
+
 `11394287 reads; of these:`
   `11394287 (100.00%) were paired; of these:`
     `1290999 (11.33%) aligned concordantly 0 times`
@@ -125,6 +127,7 @@ Read mapping consist of three steps: mapping reads on reference and creation of 
         `23514 (9.47%) aligned exactly 1 time`
         `34288 (13.80%) aligned >1 times`
 `99.16% overall alignment rate`
+
 `139664 reads; of these:`
   `139664 (100.00%) were paired; of these:`
     `18663 (13.36%) aligned concordantly 0 times`
@@ -140,6 +143,7 @@ Read mapping consist of three steps: mapping reads on reference and creation of 
         `357 (9.39%) aligned exactly 1 time`
         `630 (16.58%) aligned >1 times`
 `98.99% overall alignment rate`
+
 `13601980 reads; of these:`
   `13601980 (100.00%) were paired; of these:`
     `1548674 (11.39%) aligned concordantly 0 times`
@@ -155,6 +159,7 @@ Read mapping consist of three steps: mapping reads on reference and creation of 
         `36753 (10.46%) aligned exactly 1 time`
         `56589 (16.11%) aligned >1 times`
 `99.05% overall alignment rate`
+
 `12947386 reads; of these:`
   `12947386 (100.00%) were paired; of these:`
     `1581646 (12.22%) aligned concordantly 0 times`
