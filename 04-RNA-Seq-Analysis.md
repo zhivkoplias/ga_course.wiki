@@ -202,6 +202,7 @@ Read mapping consist of three steps: mapping reads on reference and creation of 
 #!/bin/bash
 
 `for i in *.bam`
+
     `do`
     `echo "Indexing: "$i`
     `samtools index $i $i".bai"`
