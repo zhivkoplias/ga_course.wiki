@@ -23,12 +23,12 @@ In this project, I will proceed by re-analyzing their data in a similar way as t
 Figure 1​ . Diagram representing input/output workflow
 
 **METHODS AND TIMING:**
-_What is the time frame for your project? Can you define some time checkpoints for_
-_when you should have finished certain analyses? When do you need to have finished_
-_running all the softwares so you can start to analyze the data?_
-_What type of analyses will you perform in order to answer these questions? And in_
-_which order? Which softwares will you use? Are there any time bottlenecks? If so,_
-_can you identify any analyses that will require longer times?_
+>What is the time frame for your project? Can you define some time checkpoints for
+>when you should have finished certain analyses? When do you need to have finished
+>running all the softwares so you can start to analyze the data?
+>What type of analyses will you perform in order to answer these questions? And in
+>which order? Which softwares will you use? Are there any time bottlenecks? If so,
+>can you identify any analyses that will require longer times?
 
 **GENOME ASSEMBLY**: For Genome Assembly part I have to do Quality control of raw reads, actual Assembly, and the Assembly Assesment. For Quality control I'm going to use FastQC and Trimmotatic. FastQC usually runs just a couple of minutes on 2-3 Gb file, so it should take no more than 15 min in total. Trimmomatic may run up to 30 on one file, so no more than 4 hours in total. For Assembly I'd need to run Canu (~6 hours), SPAdes (~4 hours), and Pilon (~2 hours). For the last part I'm going to use Quast. It will run for just a few seconds, but I'd need a few hours to analyse the output.
 
