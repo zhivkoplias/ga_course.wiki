@@ -23,4 +23,4 @@
   * [QC](https://github.com/zhivkoplias/ga_course/wiki/06-SNPs-finding#QC)
   * [Read mapping](https://github.com/zhivkoplias/ga_course/wiki/06-SNPs-finding#Read-mapping)
   * [SNP calling](https://github.com/zhivkoplias/ga_course/wiki/06-SNPs-finding#SNP-calling)
-  * [Variant calling and annotation](https://github.com/zhivkoplias/ga_course/wiki/06-SNPs-finding#Variant-calling-and-annotation)
+  * [Variant calling and annotation](https://github.com/zhivkoplias/ga_course/wiki/06-SNPs-finding#Variant-filtering-and-annotation)
