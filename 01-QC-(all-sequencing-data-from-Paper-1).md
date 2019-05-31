@@ -85,7 +85,7 @@ As we see quality is acceptable, but when we plot the per base sequence content 
 
 Clearly, the first six nucleotides are the adapters, so we have to trim them. Moreover, all the nucleotides at the end of reads ae also pre-defined (this is due to the experimental design of Tn Seq experiment, we the sequence of transposons is always the same), so we have to trim it as well.
 
-
+`trimmomatic SE -phred33 ~/tnseq_data/Tn-Seq_BHI_trim_ERR1801012_pass.fastq.gz ~/tnseq_data/12_bp/Tn-Seq_BHI_trim_ERR1801012_pass.fastq.gz ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.36/rackham/adapters/TruSeq3-PE-2.fa:2:25:10 LEADING:25 TRAILING:25 SLIDINGWINDOW:4:25 MINLEN:36 CROP:22 HEADCROP:6`
 
 Trimmed data:
 
