@@ -12,3 +12,4 @@
   * [Synteny](https://github.com/zhivkoplias/ga_course/wiki/03-Genome-Annotation#Synteny)
   * [Antibiotic resistance potential](https://github.com/zhivkoplias/ga_course/wiki/03-Genome-Annotation#ResFinder)
 * [RNA Seq Analysis](https://github.com/zhivkoplias/ga_course/wiki/04-RNA-Seq-Analysis)
+  * [Read mapping](https://github.com/zhivkoplias/ga_course/wiki/04-RNA-Seq-Analysis#Read-mapping)
