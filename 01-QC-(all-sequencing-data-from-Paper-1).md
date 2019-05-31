@@ -47,7 +47,7 @@ As we see all reads have perfect quality, the average quality, as well as varian
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Genomics/Illumina/raw/E745-1.L500_SZAXPI015146-56_2_clean_Images/per_base_quality.png)
 
-As we see reads have the less perfect quality, especially at their ends. This is because Illumina sequencing is done by the synthesis of many copies of the same DNA molecules at the same time, and as time goes by, synthesis becomes desynchronized due to the bias of processivity rate of different DNA polymerase molecules. [More about it](https://sequencing.qcfail.com/articles/loss-of-base-call-accuracy-with-increasing-sequencing-cycles/). 
+As we see reads have the less perfect quality, especially at their ends. This is because Illumina sequencing is done by the synthesis of many copies of the same DNA molecules at the same time, and as time goes by, synthesis becomes desynchronized due to the bias of processivity rate of different DNA polymerase molecules. [More about it](https://sequencing.qcfail.com/articles/loss-of-base-call-accuracy-with-increasing-sequencing-cycles/). But still, quality is acceptable.
 
 **QC of Genomic data: Pacbio reads**
 
