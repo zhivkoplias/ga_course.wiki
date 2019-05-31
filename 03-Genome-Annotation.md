@@ -25,7 +25,7 @@ Please find the answers below.
 
 For Gene annotation part we will use Prokka. We will annotate all three assemblies (Canu, SPAdes, and The Final assembly)
 
-#### Prokka-prediction
+#### Prokka prediction
 
 `prokka ~/ga_course/final_assemblies/canu_pilon_assembly_110419.fasta --outdir prokka_for_canu_gff`
 
