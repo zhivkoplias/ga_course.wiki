@@ -242,7 +242,7 @@ For transcript quantification I will use Htseq:
 
 Now it's time to finish with...
 
-#### Differential-expression-analysis
+#### Differential expression analysis
 
 
 
