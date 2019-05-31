@@ -2,7 +2,10 @@
 
 **INTRODUCTION AND  BACKGROUND**
 
-In this project, I will proceed by re-analyzing their data in a similar way as the authors did on the original study, and re-evaluating their biological conclusions. Let's dot it!
+In this project, I will proceed by re-analyzing data published by [Zhang et al, 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-4299-9)in a similar way as the authors did on the original study, and re-evaluating their biological conclusions. It this papers they tried to identify the genomic organization of _Enterococcus faecium_, and what makes it possible to survive in the human bloodstream. Normally _Enterococcus faecium_ is a gut commensal, but this particular strain doesn't leave in the gut but in the bloodstream and causes pathogenicity.
+
+What makes this paper special to me is that authors used the very powerful method to identify genes that are essential for the bacteria in the bloodstream, - Transposon sequencing (TN Seq). It's pretty much the same RNA Seq workflow, but the biological experimental design is different. With RNA Seq you put your bacteria in different environments, sequence it, and check the difference in expression by analyzing expression data. With Tn Seq data you put your bacteria in different environments and then attack it with transposons jumping all around the bacterial genome. If the genes that are essential to growing in let's say bloodstream will be damaged by transposons the bacterial cell will die, and the coverage will be low. If the coverage is high then it could be an indication that this gene is not very important to survival.
+
 
 **Project Plan Outline:**
 
