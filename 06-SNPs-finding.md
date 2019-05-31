@@ -39,7 +39,7 @@ And Reverse reads:
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/McGann/trimmed/SRR3306347_2_trimmed_fastqc/Images/per_base_quality.png)
 
-#### Read-mapping
+#### Read mapping
 
 Now it's much better. Let's proceed with alignment. For annotation of variants, I'm going to use [VEP](http://grch37.ensembl.org/info/docs/tools/vep/index.html), that's why I also need to download reference from Ensemble site and build index for it.
 
@@ -141,7 +141,7 @@ Now it's much better. Let's proceed with alignment. For annotation of variants, 
 `Converting to bam: /home/erzh4483/mcgann/maping/SRR3306349_1_trimmed.fastq.gz`
 `Sorting bam: /home/erzh4483/mcgann/maping/SRR3306349_1_trimmed.fastq.gz`
 
-#### SNP-calling
+#### SNP calling
 
 `#!/bin/bash -l`
 
@@ -166,7 +166,7 @@ Now it's much better. Let's proceed with alignment. For annotation of variants, 
     `bcftools filter $i.vcf_2 -Ov -e 'QUAL<40 || DP<20' -o $i.vcf_3`
 `done`
 
-#### Variant-filtering-and-annotation
+#### Variant filtering and annotation
 
 Before the last round of filtering there was:
 
