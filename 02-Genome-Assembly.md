@@ -31,6 +31,7 @@
 > - How does your assembly compare with the reference assembly? What can have
 > caused the differences?
 > - Why do you think your assembly is better/worse than the public one?
+
 All these questions are answered below.
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/Project-Plan-Assembly.png)
