@@ -318,25 +318,6 @@ It looks much more interesting than RNA Seq variance between groups! Finally, le
 **Conclusion**
 _We identified 37 genes that significantly contributed to growth of E745 in human serum_
 
-I found 31 essential genes (27 with LogFoldChange > 2 or 2 < LogFoldChange), 16 go up, 15 go down. Most genes are related to purine metabolism genes (the same conclusion as in the paper), however, there are a few genes that participate in carbohydrate metabolism. One gene that is involved in carbohydrate uptake (**manZ_5**: part of hosphoenolpyruvate-dependent sugar phosphotransferase system) might be a good candidate for antibiotic targeting, as it is a membrane-associated protein, and a quite distant homolog in primates (huntingtin: 40% homology). The rest are listed below:
+I found 31 essential genes (27 with LogFoldChange > 2 or 2 < LogFoldChange), 16 go up, 15 go down. Most genes are related to purine metabolism genes (the same conclusion as in the paper), however, there are a few genes that participate in carbohydrate metabolism. One gene that is involved in carbohydrate uptake (**manZ_5**: part of hosphoenolpyruvate-dependent sugar phosphotransferase system) might be a good candidate for antibiotic targeting, as it is a membrane-associated protein, and a quite distant homolog in primates (huntingtin: 40% homology). The rest are listed below (with know gene names):
 
-dgaR_5	
-manZ_5	
-guaB	
-pyrF	
-purA	
-pyrK_1	
-pyrC	
-clsA_2	
-purD	
-brnQ_1	
-carB	
-gtaB_2	
-steT_1
-
-
-
-
-
-
-
+dgaR_5, manZ_5, guaB, pyrF, purA, pyrK_1, pyrC, clsA_2, purD, brnQ_1, carB, gtaB_2, steT_1
