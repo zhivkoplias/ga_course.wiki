@@ -8,5 +8,6 @@
   * [SPAdes assembly](https://github.com/zhivkoplias/ga_course/wiki/02-Genome-Assembly#SPAdes-Assembly)
   * [Final assembly evaluation](https://github.com/zhivkoplias/ga_course/wiki/02-Genome-Assembly#Final-Assembly)
 * [Genome Annotation](https://github.com/zhivkoplias/ga_course/wiki/03-Genome-Annotation)
-  * Synteny
-  * Antibiotic potential
+  * [Prokka results](https://github.com/zhivkoplias/ga_course/wiki/03-Genome-Annotation#Prokka-prediction)
+  * [Synteny](https://github.com/zhivkoplias/ga_course/wiki/03-Genome-Annotation#Synteny)
+  * [Antibiotic resistance potential](https://github.com/zhivkoplias/ga_course/wiki/03-Genome-Annotation#ResFinder)
