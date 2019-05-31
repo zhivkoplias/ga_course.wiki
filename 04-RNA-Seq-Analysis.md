@@ -51,8 +51,8 @@ Again, in Eukaryotes genes undergo alternative splicing and it potentially **may
 
 **Reads coverage is different** across the genome because some operons are expressed more, and some operons are expressed less in respect to experimental conditions. Visually there is not so much difference between replicates when we load BAM files to IGV Browser, however there is a difference between conditions.
 
-#### Read-mapping
-**Read mapping** consist of three steps: mapping reads on reference and creation of SAM file, conversion of SAM file (text) to BAM file (binary), and BAM file sorting. I didn't use much of bash scripting before, that's why for the first time I decided just to run commands in the terminal.
+#### Read mapping
+Read mapping consist of three steps: mapping reads on reference and creation of SAM file, conversion of SAM file (text) to BAM file (binary), and BAM file sorting. I didn't use much of bash scripting before, that's why for the first time I decided just to run commands in the terminal.
 
 **Alignment and SAM-BAM conversion:**
 
