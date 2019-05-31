@@ -38,7 +38,7 @@ All these questions are answered below.
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/Project-Plan-Assembly.png)
 
-#### Canu-assembly
+#### Canu Assembly
 
 Let's start with assembling Pacbio reads with Canu:
 
@@ -111,7 +111,7 @@ As we see the large part of plasmid 6 is missing (39271), as contig  tig00000033
 
 Now let's put it on the side, and try to do the assembly with SPAdes and Oxford Nanopore reads.
 
-#### SPAdes-assembly
+#### SPAdes Assembly
 
 SPAdes automatically incorporates long-read Nanopore data and short-read Illumina data, we just need to specify the path.
 
