@@ -35,7 +35,7 @@ Let's get familiar with the output of FastQC
 #### QC of Genomic data
 **Illumina reads**
 
-Illumina reads: quality per read, raw data. For the sake of space the FastQC output only for one pair of reads is shown, as the quality for all samples from the same experiment was the same.
+Illumina reads: quality per read, raw data. For the sake of space, the FastQC output only for one pair of reads is shown, as the quality for all samples from the same experiment was the same.
 
 **Forward reads:**
 
@@ -49,11 +49,12 @@ As we see all reads have perfect quality, the average quality, as well as varian
 
 As we see reads have the less perfect quality, especially at their ends. This is because Illumina sequencing is done by the synthesis of many copies of the same DNA molecules at the same time, and as time goes by, synthesis becomes desynchronized due to the bias of processivity rate of different DNA polymerase molecules. [More about it](https://sequencing.qcfail.com/articles/loss-of-base-call-accuracy-with-increasing-sequencing-cycles/). But still, quality is acceptable. I decided to trim it just in case if there are some adapters.
 
-`java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -phred33 /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_clean_trimmed.fq.gz /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_forward_unpaired.fq.gz /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_clean_trimmed.fq.gz /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_reverse_unpaired.fq.gz ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.36/rackham/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:30 TRAILING:30 SLIDINGWINDOW:4:30 MINLEN:36
 
-ILLUMINACLIP: Using 1 prefix pairs, 4 forward/reverse sequences, 0 forward only sequences, 0 reverse only sequences
-Input Read Pairs: 1666667 Both Surviving: 1666214 (99.97%) Forward Only Surviving: 453 (0.03%) Reverse Only Surviving: 0 (0.00%) Dropped: 0 (0.00%)
-TrimmomaticPE: Completed successfully`
+`java -jar /sw/apps/bioinfo/trimmomatic/0.36/rackham/trimmomatic-0.36.jar PE -phred33 /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_clean_trimmed.fq.gz /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_1_forward_unpaired.fq.gz /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_clean_trimmed.fq.gz /home/erzh4483/genomics_data/Illumina/E745-1.L500_SZAXPI015146-56_2_reverse_unpaired.fq.gz ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.36/rackham/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:30 TRAILING:30 SLIDINGWINDOW:4:30 MINLEN:36`
+
+`ILLUMINACLIP: Using 1 prefix pairs, 4 forward/reverse sequences, 0 forward only sequences, 0 reverse only sequences`
+`Input Read Pairs: 1666667 Both Surviving: 1666214 (99.97%) Forward Only Surviving: 453 (0.03%) Reverse Only Surviving: 0 (0.00%) Dropped: 0 (0.00%)`
+`TrimmomaticPE: Completed successfully`
 
 **QC of Genomic data: Pacbio reads**
 
@@ -91,6 +92,8 @@ Clearly, the first six nucleotides are the adapters, so we have to trim them. Mo
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Transcriptomics/Tn-Seq/trimmed/Tn-Seq_BHI_trim_ERR1801012_pass_fastqc_Images/per_base_quality.png)
 
-As we can see no more adapters are present, so we can proceed with the analysis.
+Let's look again at the per base sequence content.
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Transcriptomics/Tn-Seq/trimmed/Tn-Seq_BHI_trim_ERR1801012_pass_fastqc_Images/per_base_sequence_content.png)
+
+As we can see no more adapters are present, so we can proceed with the analysis.
