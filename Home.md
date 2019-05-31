@@ -11,17 +11,23 @@ when you should have finished certain analyses? When do you need to have finishe
 running all the softwares so you can start to analyze the data?
 
 
-PROJECT AIM:
+PROJECT AIMS:
+> What is the aim of your project? What question(s) do you want to answer with your
+> research?
 
-What is the aim of your project? What question(s) do you want to answer with your
-research?
+* Reproduce the results in the chosen paper (Paper 1: “RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant _Enterococcus faecium _during growth in human serum”)
+
+* Learn how to assemble and annotate prokaryotic genomes, analyze RNA-Seq data, and make biological conclusions out of NGS data
+
+* Find any (novel?) candidate genes to target E. faecium in the bloodstream
 
 
 METHODS:
+_What type of analyses will you perform in order to answer these questions? And in_
+_which order? Which softwares will you use? Are there any time bottlenecks? If so,_
+_can you identify any analyses that will require longer times?_
 
-What type of analyses will you perform in order to answer these questions? And in
-which order? Which softwares will you use? Are there any time bottlenecks? If so,
-can you identify any analyses that will require longer times?
+
 
 
 DATA ORGANISATION:
