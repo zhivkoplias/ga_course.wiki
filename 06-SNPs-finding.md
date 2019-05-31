@@ -1,17 +1,33 @@
 **SNPs finding**
-- What is the structure of a SAM file, and how does it relate to a BAM file?
-- What is the structure of vcf and bcf files?
-- How many SNPs and INDELs do you get?
-- How is the quality of the of those variants?
-- What is the difference between the variant quality, the mapping quality and the
-fastq quality?
-- How are these variantes distributed along the genome?
+> - What is the structure of a SAM file, and how does it relate to a BAM file?
+> - What is the structure of vcf and bcf files?
+> - What is the difference between the variant quality, the mapping quality and the
+> fastq quality?
+
+
+Structure of **SAM file** (text-based) is below. Structure of BAM file is basially the same but it stores data in compressed binary representation.
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/SAM-file.png)
+
+**Vcf file** (text-based) and bcf (again, its binary representation) contains metadata information.
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/vcf-file.png)
+
+Where rows are variants found in the BAM file in respect to the reference, and the columns are: chromosome, position, unique variant ID, reference sequence, sequence of variant, quality, filtered status, etc.
+
+**Variant quality** is the Phred based score that the variant shown in the ALT col is wrong. Mapping quality (MAPQ; The fifth column of a SAM file) is the probability (again Phred based score) of correctly mapping the read, and the FASTQ quality is the probability for each nucleotide to be correctly sequenced (Yes, everything is Phred based).
+
+> - How many SNPs and INDELs do you get?
+> - How is the quality of the of those variants?
+> - How are these variantes distributed along the genome?
+
+Please see answers below.
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/Project-Plan-SNP.png)
 
 For SNPs finding we need to do four steps: 1) QC of our data reads 2) Read mapping to reference genome 3) Actual SNP calling 4) SNP filtering and variant annotation.
 
-Let's start with downloading [McGann et al data](https://www.sciencedirect.com/science/article/pii/S0732889316300992?via%3Dihub) (Accession numbers SRR3306347, SRR3306348, SRR3306349), and doing FastQC analysis on it. Only one pair of reads is shown, but the quality of other pairs is the same.
+Let's start with downloading [McGann et al data](https://www.sciencedirect.com/science/article/pii/S0732889316300992?via%3Dihub) (Accession numbers SRR3306347, SRR3306348, SRR3306349), and doing FastQC analysis on it. Only one pair of reads is shown, but the quality of the other pairs is the same.
 
 #### QC
 
@@ -174,7 +190,7 @@ Lines   total/split/realigned/skipped:	19096/0/418/0
 Lines   total/split/realigned/skipped:	19535/0/430/0
 Lines   total/split/realigned/skipped:	19218/0/415/0
 
-Which indicates the number of SNPs for different vcf_2 files for SRR3306347, SRR3306348, SRR3306349 reads published by McGann. However, after the last step where I filter for variant quality (statistical degree of assurance) and read support (every variant must be present no less than in 20 aligned reads) number of variants drops significantly.
+Which indicates the number of SNPs for different vcf_2 files for SRR3306347, SRR3306348, SRR3306349 reads published by McGann. However, after the last step where I filter for variant quality (QUAL in vcf file; statistical degree of assurance) and read support (DP in vcf file; every variant must be present no less than in 20 aligned reads) number of variants drops significantly.
 
 grep -c "PASS" SRR3306347_1_trimmed.fastq.gz.sorted.bam.vcf_3
 4726
