@@ -51,3 +51,42 @@ For Gene annotation part we will use Prokka. We will annotate all three assembli
 * **CDS: 3083**
 * rRNA: 18
 * tmRNA: 1
+
+As we can see, the Final Assembly not just has the longest length and covers the largest area of reference genome but also contains the most of predicted coding sequences. However, in the paper they say that _the chromosome and plasmids have 3095 predicted coding sequences_, so 12 predicted coding sequences are still missing.
+
+Now let's do the Synteny comparison with the reference sequence to see how different is my prediction from the author's prediction.
+
+`./merge_gbk.py *.gb > combined.gbk
+
+makeblastdb -in paper_reference_whole_sequence_1.fasta -dbtype nucl
+
+blastn -query ~/sweden/courses/2nd_semester/Genome_Analysis/ga_course/synteny/PROKKA_04122019_1.fna -db ~/sweden/courses/2nd_semester/Genome_Analysis/ga_course/synteny/paper_reference_whole_sequence_1.fasta -evalue 1 -task megablast -outfmt 6 > syntheny_comparison_between_assemblies_ours_vs_paper.crunch`
+
+Let's visualize it with Artemis.
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/syntheny020519.png)
+
+As we can see most genes are predicted to be in the same order, therefore this part of the paper's results is again reproducible which is great. The reason why there are inversions displayed is that our sequence assembly starts in a different position in comparison to reference. The same about plasmids, in our sequence they are just in a different order.
+
+Let's move one and evaluate antibiotic resistance potential with [ResFinder](https://cge.cbs.dtu.dk/services/ResFinder/)
+
+**Aminoglycoside**
+**Resistance gene**    Identity    Query/HSP    Contig    Position in contig    Phenotype    Accession no.
+**aac(6')-Ii**    99.64    549/549    tig00000001_pilon    2471910..2472458        L12710
+
+Glycopeptide
+**Resistance gene**    Identity    Query/HSP    Contig    Position in contig    Phenotype    Accession no.
+**VanH**    91.85    969/969    tig00000025_pilon    37402..38370        1_Y15705
+**VanA **   93.51    1032/1032    tig00000025_pilon    38363..39394    **Vancomycin resistance** (Glycopeptid resistance)    1_Y15704
+**VanX**    96.79    249/249    tig00000025_pilon    39400..39648        1_Y15708
+**VanHAX**    100.00    2607/2607    tig00000025_pilon    4980..7586        M97297
+
+Macrolide, Lincosamide and Streptogramin B
+**Resistance gene**    Identity    Query/HSP    Contig    Position in contig    Phenotype    Accession no.
+**msr(C)**    98.99    1479/1479    tig00000001_pilon    743512..744990    **Macrolide, Lincosamide and Streptogramin B resistance**    AY004350
+
+Trimethoprim
+**Resistance gene**    Identity    Query/HSP    Contig    Position in contig    Phenotype    Accession no.
+**dfrG**    100.00    498/498    NODE_3_length_64343_cov_75.9457    2210..2707    **Trimethoprim resistance**    AB205645
+
+It's great that now we know to which antibiotics _Enterococcus faecium_ is resistant. However, it would be also great to know which genes are essential for thitargeteda and could be potentially targeting in drug design experiments.
