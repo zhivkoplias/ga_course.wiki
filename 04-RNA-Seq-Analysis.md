@@ -201,3 +201,9 @@ Read mapping consist of three steps: mapping reads on reference and creation of 
     `echo "Indexing: "$i`
     `samtools index $i $i".bai"`
 `done`
+
+Now let's proceed with transcript quantification.
+
+
+#### Transcript-quantification
+> What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
