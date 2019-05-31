@@ -27,21 +27,26 @@ sliding window trimming approach: it clips the read once the average quality wit
 Everything else is explained below.
 
 
+
 **FastQC**
 
 Let's get familiar with the output of FastQC
 
 **QC of Genomic data: Illumina reads**
 
-Illumina reads: quality per read, raw data.
+Illumina reads: quality per read, raw data. For the sake of space the FastQC output only for one pair of reads is shown, as the quality for all samples from the same experiment was the same.
 
 Forward reads:
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Genomics/Illumina/raw/E745-1.L500_SZAXPI015146-56_1_clean_fastqc_Images/per_base_quality.png)
 
+As we see...
+
 **Reverse reads:**
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Genomics/Illumina/raw/E745-1.L500_SZAXPI015146-56_2_clean_Images/per_base_quality.png)
+
+As we see
 
 **QC of Genomic data: Pacbio reads**
 
