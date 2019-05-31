@@ -14,3 +14,4 @@
 * [RNA Seq Analysis](https://github.com/zhivkoplias/ga_course/wiki/04-RNA-Seq-Analysis)
   * [Read mapping](https://github.com/zhivkoplias/ga_course/wiki/04-RNA-Seq-Analysis#Read-mapping)
   * [Transcript quantification](https://github.com/zhivkoplias/ga_course/wiki/04-RNA-Seq-Analysis#Transcript-quantification)
+  * [Differential Expression](https://github.com/zhivkoplias/ga_course/wiki/04-RNA-Seq-Analysis#Differential-expression-analysis)
