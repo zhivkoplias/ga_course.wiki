@@ -39,9 +39,6 @@ All these questions are answered below.
 ![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/Project-Plan-Assembly.png)
 
 **Canu assembly**
-2. Spades Assembly.
-3. Pairwise-comparissons with Quast.
-4. Manual corrections.
 
 Let's start with assembling Pacbio reads with Canu:
 
@@ -77,10 +74,89 @@ Now we are ready to use pilon. Pilon will automatically improve our draft assemb
 
 `pilon --genome /home/erzh4483/genomics_data/canu_030419_non_corrected/bam_reference/030419_non_corrected.contigs.fasta --frags /home/erzh4483/genomics_data/canu_040419_corrected/bwa_mem_040419_sorted.bam --outdir /home/erzh4483/genomics_data/canu_040419_corrected/pilon_040419 –changes`
 
-Now let's put it on the side, and do the assembly with SPAdes.
+Let's compare our assembly with the reference. Let's take the first contig and try to align it to the sequence of the chromosome:
 
-5. Final assembly.
+![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/quast-the-first-contig-canu.png)
 
-Assembly assessment: with the reference genome (chromosome + 6 plasmids)
+Size of the chromosome 2765010 bp, size of the contig is 2 773 702, therefore everything in our assembly aligns to chromosome, but it's a bit larger than the actual reference of the chromosome from paper.
+
+_Genome statistics	tig00000001_pilon_
+_Genome fraction (%)	100_
+_Duplication ratio	1.003_
+_Largest alignment	2195416_
+_Total aligned length	2773702_
+NGA50	2195416
+
+Now take all nine contigs and align it to the whole reference including plasmids.
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/quast-full-reference-canu.png)
+
+Genome statistics	pilon
+Genome fraction (%)	97.825
+Duplication ratio	1.014
+Largest alignment	1084784
+Total aligned length	3120924
+NGA50	852846
+
+We see, that some parts of the reference sequence are missing. Let's examine output of quast and find out where they are. contigs_report_pilon.stdout provides us with all necessary information, because it provides alignment score, alignment rate, and alignment coordinates for every contigs in our fasta file. This is what we have:
+
+    • tig00000025_pilon (40017bp) uniquely aligns to plasmid 2 (33kb)
+    • tig00000030_pilon (11400bp) uniquely aligns to plasmid 3 (9.5kb)
+    • tig00000031_pilon (9546bp) uniquely aligns to plasmid 4 (17.6kb)
+    • tig00000026_pilon (28307bp) and tig00000470_pilon (218986bp) aligns to plasmid 5 (56kb)
+    **• tig00000033_pilon (26287bp) uniquely aligns to plasmid 6 (66.6kb)**
+    • tig00000029_pilon (9986bp) uniquely aligns and tig00000470_pilon (218986bp) aligns to plasmid 1 (227kb)
+
+As we see the large part of plasmid 6 is missing (39271), as contig  tig00000033_pilon (26287bp) uniquely aligns to plasmid 6 (65558bp), but other contigs don't align to this part of the reference.
+
+Now let's put it on the side, and try to do the assembly with SPAdes and Oxford Nanopore reads.
+
+**SPAdes assembly**
+
+SPAdes automatically incorporates long-read Nanopore data and short-read Illumina data, we just need to specify the path.
+
+`spades -o illumina_and_nanopore --nanopore Nanopore/E745_all.fasta.gz --pe1-1 Illumina/E745-1.L500_SZAXPI015146-56_1_clean.fq.gz --pe1-2 Illumina/E745-1.L500_SZAXPI015146-56_2_clean.fq.gz`
+
+Now let's examine:
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/quast-spades-assembly-all.png)
+
+Genome statistics	spades_assembly_110419
+Genome fraction (%)	98.892
+Duplication ratio	1.002
+Largest alignment	1899903
+Total aligned length	3128539
+NGA50	1899903
+
+As we see number of contigs is bigger, however with SPAdes we could cover 98.89% of reference, and with Canu only 97.82%. But what is more important we finally able to find the missed part of the plasmid 6.
+
+    • NODE_3_length_64343_cov_75.9457 (64343bp) (the 3rd largest contig) uniquely aligns to plasmid 6 (66.6kb)
+
+Let's plot NODE3 contig against plasmid 6 sequence to be sure about it:
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/quast-spades-assembly-plasmid6.png)
+
+Genome statistics	NODE_3
+Genome fraction (%)	98.147
+Duplication ratio	1
+Largest alignment	64343
+Total aligned length	64343
+NGA50	64343
+
+Perfect. It covers almost all sequence of plasmid 6. Now let's just swap **the tig00000033_pilon** from Canu assembly with **NODE_3_length_64343_cov_75.9457** from SPAdes assembly, and finish the draft assembly.
+
+`quast ~/ga_course/final_assemblies/final_assembly_canu_and_spades_node3_120419.fasta -r / ~/ga_course/reference/the_full_reference.fasta -o  ~/ga_course/final_assembly_comparisson`
+
+**Final assembly**
+
+Genome fraction (%)	98.935
+Duplication ratio	1.01
+Largest alignment	2195416
+Total aligned length	3164587
+NGA50	2195416
+
+And let's plot it with Mummer:
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/Final-Assembly-Overview.png)
+
+As we can see, the final assembly doesn't contain any genomic re-arrangements with the reference assembly. Therefore, the results published in the paper are reproducible. However, as we can see, there is a little inversion on one of the plasmids, and some regions of the plasmids are missing (up to 4 Kb is missing). Let's see if it will matter at the later steps of the project.
