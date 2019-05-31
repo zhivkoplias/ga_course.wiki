@@ -33,6 +33,7 @@ Everything else is explained below.
 Let's get familiar with the output of FastQC
 
 **QC of Genomic data: Illumina reads**
+#QC-of-Genomic-data
 
 Illumina reads: quality per read, raw data. For the sake of space the FastQC output only for one pair of reads is shown, as the quality for all samples from the same experiment was the same.
 
