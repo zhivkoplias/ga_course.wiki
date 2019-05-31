@@ -14,7 +14,7 @@ We start with read mapping, as I did for RNA Seq data. This time its single-end 
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user homo.korvin@gmail.com
 
-# Load modules
+#Load modules
 module load bioinfo-tools
 module load bowtie2
 module load samtools
