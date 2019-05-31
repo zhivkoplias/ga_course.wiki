@@ -63,15 +63,17 @@ Usually, the accuracy of Pacbio sequencing data is about 85-90%, therefore if ou
 
 **QC of RNA-Seq data: Illumina reads**
 
-For Tn Seq experiments they used single-end reads (probably run out of money by the end of study), 
+For RNA Seq experiments they used paired-end reads. For the sake of space the FastQC output only for forward reads of one pair is shown, as the quality for all samples from the same experiment was the same.
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Transcriptomics/RNA-Seq/raw/trim_paired_ERR1797969_pass_1_fastqc_Images/per_base_quality.png)
 
-Trimmed data:
+As we can see the quality for reads is quite good, but let's trim them anyway just to be on the safe side.
+
+`trimmomatic PE -phred33 ~/transcriptomics_data/RNA-Seq_BH/trim_paired_ERR1797974_pass_1.fastq.gz ~/transcriptomics_data/RNA-Seq_BH/trim_paired_ERR1797974_pass_2.fastq.gz ~/transcriptomics_data/trimed_reads/BH_trim_paired_ERR1797974_pass_1_trimmed.fastq.gz ~/transcriptomics_data/trimed_reads/BH_trim_paired_ERR1797974_pass_1_unpaired.fastq.gz ~/transcriptomics_data/trimed_reads/BH_trim_paired_ERR1797974_pass_2_trimmed.fastq.gz ~/transcriptomics_data/trimed_reads/BH_trim_paired_ERR1797974_pass_2_unpaired.fastq.gz ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.36/rackham/adapters/TruSeq3-PE-2.fa:2:25:10 LEADING:25 TRAILING:25 SLIDINGWINDOW:4:25 MINLEN:36`
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Transcriptomics/RNA-Seq/trimmed/Serum_trim_paired_ERR1797969_pass_1_trimmed_fastqc_Images/per_base_quality.png)
 
-Nothing has changed, as reads were already filtered
+Nothing has changed, as reads were already filtered.
 
 **QC of Tn-Seq data: Illumina reads**
 
@@ -79,18 +81,16 @@ For Tn Seq experiments they used single-end reads (probably run out of money by 
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Transcriptomics/Tn-Seq/raw/trim_ERR1801012_pass_fastqc_Images/per_base_quality.png)
 
-As we see quality is acceptable, but when we plot the per base sequence content we will change our opinion.
+As we see the quality is acceptable, but when we plot the per base sequence content we will change our opinion.
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Transcriptomics/Tn-Seq/raw/trim_ERR1801012_pass_fastqc_Images/per_base_sequence_content.png)
 
-Clearly, the first six nucleotides are the adapters, so we have to trim them. Moreover, all the nucleotides at the end of reads ae also pre-defined (this is due to the experimental design of Tn Seq experiment, we the sequence of transposons is always the same), so we have to trim it as well.
+Clearly, the first six nucleotides are the adapters, so we have to trim them. Moreover, all the nucleotides at the end of reads are also pre-defined (this is due to the experimental design of Tn Seq experiment, we the sequence of transposons is always the same), so we have to trim it as well.
 
 `trimmomatic SE -phred33 ~/tnseq_data/Tn-Seq_BHI_trim_ERR1801012_pass.fastq.gz ~/tnseq_data/12_bp/Tn-Seq_BHI_trim_ERR1801012_pass.fastq.gz ILLUMINACLIP:/sw/apps/bioinfo/trimmomatic/0.36/rackham/adapters/TruSeq3-PE-2.fa:2:25:10 LEADING:25 TRAILING:25 SLIDINGWINDOW:4:25 MINLEN:36 CROP:22 HEADCROP:6`
 
-Trimmed data:
-
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Transcriptomics/Tn-Seq/trimmed/Tn-Seq_BHI_trim_ERR1801012_pass_fastqc_Images/per_base_quality.png)
 
-And no more adapters:
+As we can see no more adapters are present, so we can proceed with the analysis.
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Transcriptomics/Tn-Seq/trimmed/Tn-Seq_BHI_trim_ERR1801012_pass_fastqc_Images/per_base_sequence_content.png)
