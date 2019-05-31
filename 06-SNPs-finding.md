@@ -13,6 +13,8 @@ For SNPs finding we need to do four steps: 1) QC of our data reads 2) Read mappi
 
 Let's start with downloading [McGann et al data](https://www.sciencedirect.com/science/article/pii/S0732889316300992?via%3Dihub) (Accession numbers SRR3306347, SRR3306348, SRR3306349), and doing FastQC analysis on it. Only one pair of reads is shown, but the quality of other pairs is the same.
 
+#### QC
+
 Forward reads quality:
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/McGann/raw/SRR3306347_1_fastqc/Images/per_base_quality.png)
@@ -36,6 +38,8 @@ Now let's plot it again. Forward reads:
 And Reverse reads:
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/McGann/trimmed/SRR3306347_2_trimmed_fastqc/Images/per_base_quality.png)
+
+#### Read-mapping
 
 Now it's much better. Let's proceed with alignment. For annotation of variants, I'm going to use [VEP](http://grch37.ensembl.org/info/docs/tools/vep/index.html), that's why I also need to download reference from Ensemble site and build index for it.
 
@@ -137,7 +141,7 @@ Now it's much better. Let's proceed with alignment. For annotation of variants, 
 `Converting to bam: /home/erzh4483/mcgann/maping/SRR3306349_1_trimmed.fastq.gz`
 `Sorting bam: /home/erzh4483/mcgann/maping/SRR3306349_1_trimmed.fastq.gz`
 
-#### SNP calling
+#### SNP-calling
 
 `#!/bin/bash -l`
 
@@ -161,6 +165,8 @@ Now it's much better. Let's proceed with alignment. For annotation of variants, 
     `bcftools norm $i.vcf_1 -Ou -f ~/ga_course/final_assemblies/final_assembly_canu_and_spades_node3_120419.fasta -d all -o $i.vcf_2`
     `bcftools filter $i.vcf_2 -Ov -e 'QUAL<40 || DP<20' -o $i.vcf_3`
 `done`
+
+#### Variant-filtering-and-annotation
 
 Before the last round of filtering there was:
 
