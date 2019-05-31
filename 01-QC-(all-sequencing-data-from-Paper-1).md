@@ -37,7 +37,7 @@ Let's get familiar with the output of FastQC
 
 Illumina reads: quality per read, raw data. For the sake of space the FastQC output only for one pair of reads is shown, as the quality for all samples from the same experiment was the same.
 
-Forward reads:
+**Forward reads:**
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Genomics/Illumina/raw/E745-1.L500_SZAXPI015146-56_1_clean_fastqc_Images/per_base_quality.png)
 
@@ -47,11 +47,13 @@ As we see all reads have perfect quality, the average quality, as well as varian
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Genomics/Illumina/raw/E745-1.L500_SZAXPI015146-56_2_clean_Images/per_base_quality.png)
 
-As we see
+As we see reads have the less perfect quality, especially at their ends. This is because Illumina sequencing is done by the synthesis of many copies of the same DNA molecules at the same time, and as time goes by, synthesis becomes desynchronized due to the bias of processivity rate of different DNA polymerase molecules. [More about it](https://sequencing.qcfail.com/articles/loss-of-base-call-accuracy-with-increasing-sequencing-cycles/). 
 
 **QC of Genomic data: Pacbio reads**
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Genomics/PacBio/m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads_fastqc_Images/per_base_quality.png)
+
+Usually, 
 
 **QC of RNA-Seq data: Illumina reads**
 
