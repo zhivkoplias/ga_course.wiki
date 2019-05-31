@@ -41,7 +41,7 @@ Forward reads:
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Genomics/Illumina/raw/E745-1.L500_SZAXPI015146-56_1_clean_fastqc_Images/per_base_quality.png)
 
-As we see...
+As we see all reads have perfect quality, the average quality, as well as variance, never drops below 30 (which means that the chances that this base is called incorrectly are 1 in 1000). Note, that reads are 90 bp long, therefore it was preprocessed before as the standart Illumina read length is 100.
 
 **Reverse reads:**
 
