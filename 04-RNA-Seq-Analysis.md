@@ -215,3 +215,32 @@ Now let's proceed with transcript quantification.
 
 #### Transcript-quantification
 > What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
+
+**Distribution of count** usually has a form of Poisson distribution, and most of the genes are expressed at the low level. It's hard to say how many counts are needed to distinguish the expressed gene from non-expressed, as different genes have different length, and different samples have different sequencing depth. It's better to take into account these factors and use [RPKM value](https://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/). Yet, as samples in your experiment were collected at specific experimental conditions, it's always the researcher's job to decide on minimal RPKM threshold.
+
+For transcript quantification I will use Htseq:
+
+`#!/bin/bash -l`
+
+`#SBATCH -A g2019003`
+`#SBATCH -p core`
+`#SBATCH -n 2`
+`#SBATCH -t 04:00:00`
+`#SBATCH -J htseq_counting`
+`#SBATCH --mail-type=ALL`
+`#SBATCH --mail-user homo.korvin@gmail.com`
+
+`# Load modules`
+`module load bioinfo-tools`
+`module load htseq`
+
+`for i in ~/transcriptomics_data/aligned_reads/*_sorted.bam `
+    `do`
+    `echo "Indexing: "$i`
+    `htseq-count $i PROKKA_04122019.gtf -f bam -t CDS > ~/ga_course/htseq_counting/$i_htseq_out.txt`
+`done`
+
+Now it's time to finish with #### Differential-expression-analysis
+
+
+
