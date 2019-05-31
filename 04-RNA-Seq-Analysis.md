@@ -269,8 +269,40 @@ There are two ways to increase statistical power: to increase sample size n (the
 
 Please see reflections on that below.
 
+Let's open R Studio and analyze our data with DESeq2.
 
+**Load libraries**
 
+`source("https://bioconductor.org/biocLite.R")`
+`#biocLite("DESeq2")`
+`library(DESeq2)`
+`library(ggplot2)`
+`library(pheatmap)`
+`library(apeglm)`
+
+**Load data**
+
+`directory <- "/home/erik/sweden/courses/2nd_semester/Genome_Analysis/ga_course/de_analysis/input-tables/htseq_counting/for-r"`
+`setwd("/home/erik/sweden/courses/2nd_semester/Genome_Analysis/ga_course/de_analysis/input-tables/htseq_counting/for-r")`
+
+`sampleFiles_Serum <- grep("Serum",list.files(directory),value=TRUE)`
+`sampleCondition_Serum <- sub("(.*Serum).*","\\1",sampleFiles_Serum)`
+`sampleTable_Serum <- data.frame(sampleName = sampleFiles_Serum,`
+                          `fileName = sampleFiles_Serum,`
+                          `condition = sampleCondition_Serum)`
+
+`sampleFiles_BH <- grep("BH",list.files(directory),value=TRUE)`
+`sampleCondition_BH <- sub("(.*BH).*","\\1",sampleFiles_BH)`
+`sampleTable_BH <- data.frame(sampleName = sampleFiles_BH,`
+                                `fileName = sampleFiles_BH,`
+                                `condition = sampleCondition_BH)`
+
+`sampleCondition <- c(sampleCondition_Serum, sampleCondition_BH)`
+`sampleTable <- merge(sampleTable_BH, sampleTable_Serum, all=TRUE)`
+
+`ddsHTSeq <- DESeqDataSetFromHTSeqCount(sampleTable = sampleTable,`
+                                       `directory = directory,`
+                                       `design= ~ condition)`
 
 
 
