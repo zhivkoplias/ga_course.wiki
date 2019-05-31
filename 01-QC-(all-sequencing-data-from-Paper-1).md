@@ -53,7 +53,7 @@ As we see reads have the less perfect quality, especially at their ends. This is
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/fastqc-reports/Genomics/PacBio/m131023_233432_42174_c100519312550000001823081209281335_s1_X0.1.subreads_fastqc_Images/per_base_quality.png)
 
-Usually, 
+Usually, the accuracy of Pacbio sequencing data is about 85-90%, therefore if our Phred score on average is 6 it means that the accuracy is 86% which is fine. Unfortunately, there is nothing we can do it to improve the quality. Note, that the quality is not biased towards the end, as with Pacbio we sequence one molecule at the time, not the whole cluster.
 
 **QC of RNA-Seq data: Illumina reads**
 
