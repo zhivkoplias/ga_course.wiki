@@ -304,19 +304,120 @@ Let's open R Studio and analyze our data with DESeq2.
                                        `directory = directory,`
                                        `design= ~ condition)`
 
+**Pre-filtering**
 
+`keep <- rowSums(counts(ddsHTSeq)) >= 10`
+`ddsHTSeq <- ddsHTSeq[keep,]`
+`dds <- ddsHTSeq `
 
+**Choosing the reference condition**
 
+`dds$condition <- relevel(dds$condition, ref = "BH")`
 
+**DE analysis**
 
+`dds <- dds[, dds$condition %in% c("Serum","BH") ]`
+`dds <- DESeq(dds)`
+`res <- results(dds)`
+`res`
 
+`res <- results(dds, name="condition_Serum_vs_BH")`
+`res <- results(dds, contrast=c("condition","Serum","BH"))`
 
+**Plot PCA**
 
-_A comparative analysis of the E745 transcriptome during growth in BHI and in human serum, showed that 860 genes exhibited significantly (q < 0.001 and a fold change in expression of >2 or <0.5 between cultures grown in BHI versus heat-inactivated serum) different expression between these conditions (Additional file 4)._
+`rld <- rlogTransformation(dds, blind=TRUE)`
 
-I found 832, 702 go down, 130 go up 
+`new_plot <- function (object, intgroup = "condition", ntop = 500, `
+                      `returnData = FALSE) `
+`{`
+  `rv <- rowVars(assay(object))`
+  `select <- order(rv, decreasing = TRUE)[seq_len(min(ntop, `
+                                                     `length(rv)))]`
+  `pca <- prcomp(t(assay(object)[select, ]))`
+  `percentVar <- pca$sdev^2/sum(pca$sdev^2)`
+  `if (!all(intgroup %in% names(colData(object)))) {`
+    `stop("the argument 'intgroup' should specify columns of colData(dds)")`
+  `}`
+  `intgroup.df <- as.data.frame(colData(object)[, intgroup, `
+                                               `drop = FALSE])`
+  `group <- if (length(intgroup) > 1) {`
+    `factor(apply(intgroup.df, 1, paste, collapse = ":"))`
+  `}`
+  `else {`
+    `colData(object)[[intgroup]]`
+  `}`
+  `d <- data.frame(PC1 = pca$x[, 1], PC2 = pca$x[, 2], group = group, `
+                  `intgroup.df, name = colnames(object))`
+  `if (returnData) {`
+    `attr(d, "percentVar") <- percentVar[1:2]`
+    `return(d)`
+  `}`
+  `ggplot(data = d, aes_string(x = "PC1", y = "PC2", color = "group")) + `
+    `ylim(-20, 20) +`
+    `theme_bw() +`
+    `geom_point(size = 10) + xlab(paste0("PC1: ", round(percentVar[1] * `
+                                                         `100), "% variance")) + ylab(paste0("PC2: ", round(percentVar[2] * `
+                                                                                                             `100), "% variance")) + coord_fixed()`
+`}`
 
-_We identified 37 genes that significantly contributed to growth of E745 in human serum_
+`new_plot(rld)`
 
-I found 31 (27 with significant LogFoldChange), 16 go up, 15 go down (these are essential ones)
+![](https://github.com/zhivkoplias/ga_course/blob/master/de_analysis/rna-seq/PCA-Plot-RNA-Seq.jpeg)
 
+As we see our samples well-clustered together with respect to condition. Let's look which genes contribute most to explained variance difference.
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/de_analysis/rna-seq/PCA-Plot-RNA-Seq-unfiltered.png)
+
+Interestingly, the top 20 genes that contribute most to the variance between groups are hypothetical proteins! Basically, we don't know anything about their function. Let's filter all hypothetical proteins from the expression data and repeat the analysis to see if the difference between groups will remain.
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/de_analysis/rna-seq/LogFoldChange-variance-RNASeq.jpeg)
+
+As we see two groups are quite different, that's good. Let's continue with the analysis. Now let's plot all genes are significantly expressed between groups
+
+**p-values ordering**
+
+`resOrdered <- res[order(-res$log2FoldChange),]`
+`summary(res)`
+
+`res05 <- results(dds, alpha=0.001)`
+`summary(res05)`
+
+`sum(res05$padj < 0.001, na.rm=TRUE)`
+
+`out of 1523 with nonzero total read count`
+`adjusted p-value < 0.001`
+`LFC > 0 (up)     : 586, 38% `
+`LFC < 0 (down)   : 607, 40% `
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/de_analysis/rna-seq/MA-plot-RNA-Seq.jpeg)
+
+With MA plot we can control all three parameters at the same time: significance level, LogFoldChange, and the number of normalized counts.
+
+Let's count number of significantly expressed genes and save the data.
+
+**Save data**
+
+`save_it <- as.data.frame(resOrdered)`
+`save_it <- subset(save_it, padj<0.001)`
+`save_it_up <- subset(save_it, log2FoldChange > 2 )`
+`save_it_down <- subset(save_it, log2FoldChange < 0.5 )`
+
+`write.table(save_it_up, `
+            `file="/home/erik/sweden/courses/2nd_semester/Genome_Analysis/ga_course/de_analysis/rna-seq/genes_up_in_Serum.csv",row.names=TRUE, sep='\t')`
+`write.table(save_it_up[0], `
+          `file="/home/erik/sweden/courses/2nd_semester/Genome_Analysis/ga_course/de_analysis/rna-seq/genes_up_in_Serum_gene_names.csv", row.names=TRUE, sep='\t')`
+          
+
+`write.table(save_it_down, `
+            `file="/home/erik/sweden/courses/2nd_semester/Genome_Analysis/ga_course/de_analysis/rna-seq/genes_down_in_Serum.csv",row.names=TRUE, sep='\t')`
+`write.table(save_it_down[0], `
+            `file="/home/erik/sweden/courses/2nd_semester/Genome_Analysis/ga_course/de_analysis/rna-seq/genes_down_in_Serum_gene_names.csv", row.names=TRUE, sep='\t')`
+
+**Conclusion**
+
+_A comparative analysis of the E745 transcriptome during growth in BHI and in human serum, showed that **860** genes exhibited significantly (q < 0.001 and a fold change in expression of >2 or <0.5 between cultures grown in BHI versus heat-inactivated serum) different expression between these conditions_
+
+I found 832 genes applying the same filtering criteria, where most of them showed a decrease in expression (702 go down, 130 go up). At the same time if I don't filter for hypothetical proteins then the number of genes rises up to 1381. Moreover, it's hard to tell which filtering criteria they used for rowSums counts (I used 10 as default DESeq2 value).
+
+At this point it's still hard to tell which genes are really needed for _Enterococcus faecium_ survival in the bloodstream environment, we need to analyze Tn Seq data as well.
