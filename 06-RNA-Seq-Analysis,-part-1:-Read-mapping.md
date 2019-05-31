@@ -1,109 +1,203 @@
-**Read mapping questions**
+> - What percentage of your reads map back to your contigs? Why do you think that
+> is?
+> - What potential issues can cause mRNA reads not to map properly to gene in the
+> chromosome? Do you expect this to differ between prokaryotic and eukaryotic
+> projects?
+> - What percentage of reads map to genes?
+> - How many reads do not map to genes? What does that mean? How does that
+> relate to the type of sequencing data you are mapping?
+> - What do you interpret from your reads coverage differences across the genome?
+> - Do you see big differences between replicates?
 
-To think about:
-- What percentage of your reads map back to your contigs? Why do you think that
-is?
-- What potential issues can cause mRNA reads not to map properly to gene in the
-chromosome? Do you expect this to differ between prokaryotic and eukaryotic
-projects?
-- What percentage of reads map to genes?
-- How many reads do not map to genes? What does that mean? How does that
-relate to the type of sequencing data you are mapping?
-- What do you interpret from your reads coverage differences across the genome?
-- Do you see big differences between replicates?
+`bowtie2 -x final_assembly_canu_and_spades_node3_120419 -1 E745-1.L500_SZAXPI015146-56_1_clean.fq.gz -2 E745-1.L500_SZAXPI015146-56_2_clean.fq.gz -S Illumina_reads_for_SNP.sam`
+`1666667 reads; of these:`
+  `1666667 (100.00%) were paired; of these:`
+    `62157 (3.73%) aligned concordantly 0 times`
+    `1437252 (86.24%) aligned concordantly exactly 1 time`
+    `167258 (10.04%) aligned concordantly >1 times`
+    `----`
+    `62157 pairs aligned concordantly 0 times; of these:`
+      `14631 (23.54%) aligned discordantly 1 time`
+    `----`
+    `47526 pairs aligned 0 times concordantly or discordantly; of these:`
+      `95052 mates make up the pairs; of these:`
+        `66834 (70.31%) aligned 0 times`
+        `20368 (21.43%) aligned exactly 1 time`
+        `7850 (8.26%) aligned >1 times`
+`97.99% overall alignment rate`
+
+Not all of FASTQ data was used for assembly for quality reasons, therefore the reads that were disregarded at the time when we assembled the genome don't map now.
+
+Again, in Eukaryotes genes undergo alternative splicing and it potentially **may cause problems for mRNA reads**. Usually, it's not an issue to the sequence alignment tools, they can split the read into pieces and align different pieces to different (but located closely) places in the genome. But still it could be a potential source of troubles, that's why some researches prefer to align to the transcriptome (if it's available).
+
+**Total number of reads aligned to genes** in RNA Seq experiment (one sample is shown) is 99.16%:
+
+`samtools flagstat ERR1797974_sorted.bam`
+`22788574 + 0 in total (QC-passed reads + QC-failed reads)`
+`0 + 0 secondary`
+`0 + 0 supplementary`
+`0 + 0 duplicates`
+`22597958 + 0 mapped (99.16% : N/A)`
+`22788574 + 0 paired in sequencing`
+`11394287 + 0 read1`
+`11394287 + 0 read2`
+`20206576 + 0 properly paired (88.67% : N/A)`
+`22574856 + 0 with itself and mate mapped`
+`23102 + 0 singletons (0.10% : N/A)`
+`4126 + 0 with mate mapped to a different chr`
+`382 + 0 with mate mapped to a different chr (mapQ>=5)`
+
+**That's quite reliable**, as we used trimmed FASTQ files, and didn't expect to see a lot of contamination in our data. As it's gene expression data all reads have to map to genes, not intergenic regions.
+
+**Reads coverage is different** across the genome because some operons are expressed more, and some operons are expressed less in respect to experimental conditions. Visually there is not so much difference between replicates when we load BAM files to IGV Browser, however there is a difference between conditions.
 
 
-With bowtie2
+**Read mapping** consist of three steps: mapping reads on reference and creation of SAM file, conversion of SAM file (text) to BAM file (binary), and BAM file sorting. I didn't use much of bash scripting before, that's why for the first time I decided just to run commands in the terminal.
 
-For all six samples:
+**Alignment and SAM-BAM conversion:**
 
-12628611 reads; of these:
-  12628611 (100.00%) were paired; of these:
-    1524397 (12.07%) aligned concordantly 0 times
-    10935663 (86.59%) aligned concordantly exactly 1 time
-    168551 (1.33%) aligned concordantly >1 times
-    ----
-    1524397 pairs aligned concordantly 0 times; of these:
-      1380207 (90.54%) aligned discordantly 1 time
-    ----
-    144190 pairs aligned 0 times concordantly or discordantly; of these:
-      288380 mates make up the pairs; of these:
-        221166 (76.69%) aligned 0 times
-        27013 (9.37%) aligned exactly 1 time
-        40201 (13.94%) aligned >1 times
-99.12% overall alignment rate
-12642446 reads; of these:
-  12642446 (100.00%) were paired; of these:
-    1315197 (10.40%) aligned concordantly 0 times
-    11160537 (88.28%) aligned concordantly exactly 1 time
-    166712 (1.32%) aligned concordantly >1 times
-    ----
-    1315197 pairs aligned concordantly 0 times; of these:
-      1172520 (89.15%) aligned discordantly 1 time
-    ----
-    142677 pairs aligned 0 times concordantly or discordantly; of these:
-      285354 mates make up the pairs; of these:
-        225904 (79.17%) aligned 0 times
-        25616 (8.98%) aligned exactly 1 time
-        33834 (11.86%) aligned >1 times
-99.11% overall alignment rate
-11394287 reads; of these:
-  11394287 (100.00%) were paired; of these:
-    1290999 (11.33%) aligned concordantly 0 times
-    9951140 (87.33%) aligned concordantly exactly 1 time
-    152148 (1.34%) aligned concordantly >1 times
-    ----
-    1290999 pairs aligned concordantly 0 times; of these:
-      1166790 (90.38%) aligned discordantly 1 time
-    ----
-    124209 pairs aligned 0 times concordantly or discordantly; of these:
-      248418 mates make up the pairs; of these:
-        190616 (76.73%) aligned 0 times
-        23514 (9.47%) aligned exactly 1 time
-        34288 (13.80%) aligned >1 times
-99.16% overall alignment rate
-139664 reads; of these:
-  139664 (100.00%) were paired; of these:
-    18663 (13.36%) aligned concordantly 0 times
-    118258 (84.67%) aligned concordantly exactly 1 time
-    2743 (1.96%) aligned concordantly >1 times
-    ----
-    18663 pairs aligned concordantly 0 times; of these:
-      16763 (89.82%) aligned discordantly 1 time
-    ----
-    1900 pairs aligned 0 times concordantly or discordantly; of these:
-      3800 mates make up the pairs; of these:
-        2813 (74.03%) aligned 0 times
-        357 (9.39%) aligned exactly 1 time
-        630 (16.58%) aligned >1 times
-98.99% overall alignment rate
-13601980 reads; of these:
-  13601980 (100.00%) were paired; of these:
-    1548674 (11.39%) aligned concordantly 0 times
-    11757103 (86.44%) aligned concordantly exactly 1 time
-    296203 (2.18%) aligned concordantly >1 times
-    ----
-    1548674 pairs aligned concordantly 0 times; of these:
-      1373036 (88.66%) aligned discordantly 1 time
-    ----
-    175638 pairs aligned 0 times concordantly or discordantly; of these:
-      351276 mates make up the pairs; of these:
-        257934 (73.43%) aligned 0 times
-        36753 (10.46%) aligned exactly 1 time
-        56589 (16.11%) aligned >1 times
-99.05% overall alignment rate
-12947386 reads; of these:
-  12947386 (100.00%) were paired; of these:
-    1581646 (12.22%) aligned concordantly 0 times
-    11096437 (85.70%) aligned concordantly exactly 1 time
-    269303 (2.08%) aligned concordantly >1 times
-    ----
-    1581646 pairs aligned concordantly 0 times; of these:
-      1410695 (89.19%) aligned discordantly 1 time
-    ----
-    170951 pairs aligned 0 times concordantly or discordantly; of these:
-      341902 mates make up the pairs; of these:
-        253158 (74.04%) aligned 0 times
-        34765 (10.17%) aligned exactly 1 time
-        53979 (15.79%) aligned >1 times
-99.02% overall alignment rate
+`bowtie2 -x final_assembly_canu_and_spades_node3_120419 -1 ~/transcriptomics_data/trimed_reads/BH_trim_paired_ERR1797972_pass_1_trimmed.fastq.gz -2 ~/transcriptomics_data/trimed_reads/BH_trim_paired_ERR1797972_pass_2_trimmed.fastq.gz -S ERR1797972.sam`
+`samtools view -Sb ERR1797972.sam > ERR1797972.bam`
+`rm ERR1797972.sam`
+
+`bowtie2 -x final_assembly_canu_and_spades_node3_120419 -1 ~/transcriptomics_data/trimed_reads/BH_trim_paired_ERR1797973_pass_1_trimmed.fastq.gz -2 ~/transcriptomics_data/trimed_reads/BH_trim_paired_ERR1797973_pass_2_trimmed.fastq.gz -S ERR1797973.sam`
+`samtools view -Sb ERR1797973.sam > ERR1797973.bam`
+`rm ERR1797973.sam`
+
+`bowtie2 -x final_assembly_canu_and_spades_node3_120419 -1 ~/transcriptomics_data/trimed_reads/BH_trim_paired_ERR1797974_pass_1_trimmed.fastq.gz -2 ~/transcriptomics_data/trimed_reads/BH_trim_paired_ERR1797974_pass_2_trimmed.fastq.gz -S ERR1797974.sam`
+`samtools view -Sb ERR1797974.sam > ERR1797974.bam`
+`rm ERR1797974.sam`
+
+`bowtie2 -x final_assembly_canu_and_spades_node3_120419 -1 ~/transcriptomics_data/trimed_reads/Serum_trim_paired_ERR1797969_pass_1_trimmed.fastq.gz -2 ~/transcriptomics_data/trimed_reads/Serum_trim_paired_ERR1797969_pass_2_trimmed.fastq.gz -S ERR1797969.sam`
+`samtools view -Sb ERR1797969.sam > ERR1797969.bam`
+`rm ERR1797969.sam`
+
+`bowtie2 -x final_assembly_canu_and_spades_node3_120419 -1 ~/transcriptomics_data/trimed_reads/Serum_trim_paired_ERR1797970_pass_1_trimmed.fastq.gz -2 ~/transcriptomics_data/trimed_reads/Serum_trim_paired_ERR1797970_pass_2_trimmed.fastq.gz -S ERR1797970.sam`
+`samtools view -Sb ERR1797970.sam > ERR1797970.bam`
+`rm ERR1797970.sam`
+
+`bowtie2 -x final_assembly_canu_and_spades_node3_120419 -1 ~/transcriptomics_data/trimed_reads/Serum_trim_paired_ERR1797971_pass_1_trimmed.fastq.gz -2 ~/transcriptomics_data/trimed_reads/Serum_trim_paired_ERR1797971_pass_2_trimmed.fastq.gz -S ERR1797971.sam`
+`samtools view -Sb ERR1797971.sam > ERR1797971.bam`
+`rm ERR1797971.sam`
+
+`12628611 reads; of these:`
+  `12628611 (100.00%) were paired; of these:`
+    `1524397 (12.07%) aligned concordantly 0 times`
+    `10935663 (86.59%) aligned concordantly exactly 1 time`
+    `168551 (1.33%) aligned concordantly >1 times`
+    `----`
+    `1524397 pairs aligned concordantly 0 times; of these:`
+      `1380207 (90.54%) aligned discordantly 1 time`
+    `----`
+    `144190 pairs aligned 0 times concordantly or discordantly; of these:`
+      `288380 mates make up the pairs; of these:`
+        `221166 (76.69%) aligned 0 times`
+        `27013 (9.37%) aligned exactly 1 time`
+        `40201 (13.94%) aligned >1 times`
+`99.12% overall alignment rate`
+`12642446 reads; of these:`
+  `12642446 (100.00%) were paired; of these:`
+    `1315197 (10.40%) aligned concordantly 0 times`
+    `11160537 (88.28%) aligned concordantly exactly 1 time`
+    `166712 (1.32%) aligned concordantly >1 times`
+    `----`
+    `1315197 pairs aligned concordantly 0 times; of these:`
+      `1172520 (89.15%) aligned discordantly 1 time`
+    `----`
+    `142677 pairs aligned 0 times concordantly or discordantly; of these:`
+      `285354 mates make up the pairs; of these:`
+        `225904 (79.17%) aligned 0 times`
+        `25616 (8.98%) aligned exactly 1 time`
+        `33834 (11.86%) aligned >1 times`
+`99.11% overall alignment rate`
+`11394287 reads; of these:`
+  `11394287 (100.00%) were paired; of these:`
+    `1290999 (11.33%) aligned concordantly 0 times`
+    `9951140 (87.33%) aligned concordantly exactly 1 time`
+    `152148 (1.34%) aligned concordantly >1 times`
+    `----`
+    `1290999 pairs aligned concordantly 0 times; of these:`
+      `1166790 (90.38%) aligned discordantly 1 time`
+    `----`
+    `124209 pairs aligned 0 times concordantly or discordantly; of these:`
+      `248418 mates make up the pairs; of these:`
+        `190616 (76.73%) aligned 0 times`
+        `23514 (9.47%) aligned exactly 1 time`
+        `34288 (13.80%) aligned >1 times`
+`99.16% overall alignment rate`
+`139664 reads; of these:`
+  `139664 (100.00%) were paired; of these:`
+    `18663 (13.36%) aligned concordantly 0 times`
+    `118258 (84.67%) aligned concordantly exactly 1 time`
+    `2743 (1.96%) aligned concordantly >1 times`
+    `----`
+    `18663 pairs aligned concordantly 0 times; of these:`
+      `16763 (89.82%) aligned discordantly 1 time`
+    `----`
+    `1900 pairs aligned 0 times concordantly or discordantly; of these:`
+      `3800 mates make up the pairs; of these:`
+        `2813 (74.03%) aligned 0 times`
+        `357 (9.39%) aligned exactly 1 time`
+        `630 (16.58%) aligned >1 times`
+`98.99% overall alignment rate`
+`13601980 reads; of these:`
+  `13601980 (100.00%) were paired; of these:`
+    `1548674 (11.39%) aligned concordantly 0 times`
+    `11757103 (86.44%) aligned concordantly exactly 1 time`
+    `296203 (2.18%) aligned concordantly >1 times`
+    `----`
+    `1548674 pairs aligned concordantly 0 times; of these:`
+      `1373036 (88.66%) aligned discordantly 1 time`
+    `----`
+    `175638 pairs aligned 0 times concordantly or discordantly; of these:`
+      `351276 mates make up the pairs; of these:`
+        `257934 (73.43%) aligned 0 times`
+        `36753 (10.46%) aligned exactly 1 time`
+        `56589 (16.11%) aligned >1 times`
+`99.05% overall alignment rate`
+`12947386 reads; of these:`
+  `12947386 (100.00%) were paired; of these:`
+    `1581646 (12.22%) aligned concordantly 0 times`
+    `11096437 (85.70%) aligned concordantly exactly 1 time`
+    `269303 (2.08%) aligned concordantly >1 times`
+    `----`
+    `1581646 pairs aligned concordantly 0 times; of these:`
+      `1410695 (89.19%) aligned discordantly 1 time`
+    `----`
+    `170951 pairs aligned 0 times concordantly or discordantly; of these:`
+      `341902 mates make up the pairs; of these:`
+        `253158 (74.04%) aligned 0 times`
+        `34765 (10.17%) aligned exactly 1 time`
+        `53979 (15.79%) aligned >1 times`
+`99.02% overall alignment rate`
+
+**Sorting**
+
+`samtools sort ERR1797969.bam -o ERR1797969_sorted.bam`
+`rm ERR1797969.bam`
+
+`samtools sort ERR1797970.bam -o ERR1797970_sorted.bam`
+`rm ERR1797970.bam`
+
+`samtools sort ERR1797971.bam -o ERR1797971_sorted.bam`
+`rm ERR1797971.bam`
+
+`samtools sort ERR1797972.bam -o ERR1797972_sorted.bam`
+`rm ERR1797972.bam`
+
+`samtools sort ERR1797973.bam -o ERR1797973_sorted.bam`
+`rm ERR1797973.bam`
+
+`samtools sort ERR1797974.bam -o ERR1797974_sorted.bam`
+`rm ERR1797974.bam`
+
+
+**Indexing (to load to IGV browser)**
+
+#!/bin/bash
+
+`for i in *.bam`
+    `do`
+    `echo "Indexing: "$i`
+    `samtools index $i $i".bai"`
+`done`
