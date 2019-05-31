@@ -10,9 +10,9 @@ To understand how quality control is done I need to get familiar with the struct
 
 ![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/fastq-file-structure.png)
 
-Figure 2. Example of FASTQ file. It describes the result of NGS experiment: sequencing reads. The first line is a header: the header is unique for every read sequence in file. The second line is read sequence. The third line is quality score for every nucleotide in read sequence ([Phred score](https://en.wikipedia.org/wiki/Phred_quality_score))
+_Figure 2. Example of FASTQ file. It describes the result of NGS experiment: sequencing reads. The first line is a header: the header is unique for every read sequence in file. The second line is read sequence. The third line is quality score for every nucleotide in read sequence ([Phred score](https://en.wikipedia.org/wiki/Phred_quality_score))_
 
-The structure of FASTQ file is shown above. For the sake of storage, the quality of each nucleotide is stored by just one symbol. That's why Phred quality score is used. Every read pair have the same header, so it's easy to identify forward and reverse reads that come from the same sequenced DNA fragment. Reflections on the quality of my data as well as possible issues that my cause problems during subsequent analyses are done below.
+The structure of FASTQ file is shown above. For the sake of storage, the quality of each nucleotide is stored by just one symbol. That's why Phred quality score is used. Every read pair have the same header, so it's easy to identify forward and reverse reads that come from the same sequenced DNA fragment. Reflections on the quality of my data as well as possible issues that may cause problems during subsequent analyses are done below.
 
 **Trimmomatic questions**
 > To think about:
@@ -21,7 +21,7 @@ The structure of FASTQ file is shown above. For the sake of storage, the quality
 > - How is the quality of your data after trimming?
 > - What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
-With LEADING option we specify quality threshold for nucleotides at 5' end, and with TRAILING option we specify quality treshold for nucleotides at 3' end of the read. For SLIDINGWINDOW we need to specify window size: it performs
+With LEADING option we specify quality threshold for nucleotides at 5' end, and with TRAILING option we specify quality threshold for nucleotides at 3' end of the read. For SLIDINGWINDOW we need to specify window size: it performs
 sliding window trimming approach: it clips the read once the average quality within the window falls below a threshold.
 
 Everything else is explained below.
