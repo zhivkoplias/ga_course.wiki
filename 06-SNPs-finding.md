@@ -11,7 +11,7 @@ fastq quality?
 
 For SNPs finding we need to do four steps: 1) QC of our data reads 2) Read mapping to reference genome 3) Actual SNP calling 4) SNP filtering and variant annotation.
 
-Let's start with downloading [McGann et al data](https://www.sciencedirect.com/science/article/pii/S0732889316300992?via%3Dihub)(Accession numbers SRR3306347, SRR3306348, SRR3306349), and doing FastQC analysis on it. Only one pair of reads is shown, but the quality of other pairs is the same.
+Let's start with downloading [McGann et al data](https://www.sciencedirect.com/science/article/pii/S0732889316300992?via%3Dihub) (Accession numbers SRR3306347, SRR3306348, SRR3306349), and doing FastQC analysis on it. Only one pair of reads is shown, but the quality of other pairs is the same.
 
 Forward reads quality:
 
