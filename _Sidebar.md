@@ -19,3 +19,4 @@
   * [Read mapping](https://github.com/zhivkoplias/ga_course/wiki/05-Tn-Seq-Analysis#Read-mapping)
   * [Transcript quantification](https://github.com/zhivkoplias/ga_course/wiki/05-Tn-Seq-Analysis#Transcript-quantification)
   * [Differential Expression](https://github.com/zhivkoplias/ga_course/wiki/05-Tn-Seq-Analysis#Differential-expression-analysis)
+* [SNPs finding](https://github.com/zhivkoplias/ga_course/wiki/06-SNPs-finding)
