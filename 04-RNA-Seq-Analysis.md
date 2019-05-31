@@ -1,3 +1,5 @@
+![](https://github.com/zhivkoplias/ga_course/blob/master/wiki/pictures/Project_Plan_RNASEQ.png)
+
 > - What percentage of your reads map back to your contigs? Why do you think that
 > is?
 > - What potential issues can cause mRNA reads not to map properly to gene in the
