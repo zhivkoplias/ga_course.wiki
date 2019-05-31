@@ -25,6 +25,8 @@ Please find the answers below.
 
 For Gene annotation part we will use Prokka. We will annotate all three assemblies (Canu, SPAdes, and The Final assembly)
 
+#### Prokka-prediction
+
 `prokka ~/ga_course/final_assemblies/canu_pilon_assembly_110419.fasta --outdir prokka_for_canu_gff`
 
 * organism: Genus species strain
@@ -59,6 +61,8 @@ As we can see, the Final Assembly not just has the longest length and covers the
 
 Now let's do the Synteny comparison with the reference sequence to see how different is my prediction from the author's prediction.
 
+#### Synteny
+
 `./merge_gbk.py *.gb > combined.gbk
 
 makeblastdb -in paper_reference_whole_sequence_1.fasta -dbtype nucl
@@ -72,6 +76,8 @@ Let's visualize it with Artemis.
 As we can see most genes are predicted to be in the same order, therefore this part of the paper's results is again reproducible which is great. The reason why there are inversions displayed is that our sequence assembly starts in a different position in comparison to reference. The same about plasmids, in our sequence they are just in a different order.
 
 Let's move one and evaluate antibiotic resistance potential with [ResFinder](https://cge.cbs.dtu.dk/services/ResFinder/)
+
+#### ResFinder
 
 **Aminoglycoside**
 **Resistance gene**    Identity    Query/HSP    Contig    Position in contig    Phenotype    Accession no.
