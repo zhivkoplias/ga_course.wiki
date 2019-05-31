@@ -147,7 +147,7 @@ Perfect. It covers almost all sequence of plasmid 6. Now let's just swap **the t
 
 `quast ~/ga_course/final_assemblies/final_assembly_canu_and_spades_node3_120419.fasta -r / ~/ga_course/reference/the_full_reference.fasta -o  ~/ga_course/final_assembly_comparisson`
 
-#### Final-assembly
+#### Final Assembly
 
 Genome fraction (%)	98.935
 Duplication ratio	1.01
