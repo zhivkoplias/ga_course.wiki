@@ -1,4 +1,4 @@
-**Welcome to the Erik Zhivkoplias wiki!**
+**Erik Zhivkoplias / Genome Analysis course / Uppsala University / 2019**
 
 **INTRODUCTION AND  BACKGROUND**
 
