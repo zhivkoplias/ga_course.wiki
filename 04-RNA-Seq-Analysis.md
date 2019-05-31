@@ -247,8 +247,6 @@ Now it's time to finish with...
 
 **Expression analysis questions**
 
-> - If your expression results differ from those in the published article, why could it be?
-> - How do the different samples and replicates cluster together?
 > - What effect and implications has the p-value selection in the expression results?
 > - What is the q-value and how does it differ from the p-value? Which one should you
 > use to determine if the result is statistically significant?
@@ -256,7 +254,20 @@ Now it's time to finish with...
 > DESeq do it?
 > - What would you do to increase the statistical power of your expression analysis?
 
+**The P-value** gives the probability to observe your effect size (the measured difference in mean expression of a particular gene between samples) given that the null hypothesis (there is no difference between samples) is true. As we need to control for false positives we look for adjusted p-values (q-values), as more significant results will be for data with the higher number of genes just by chance.
 
+**The q-values** are adjusted p-values. We need to adjust the p-value while doing multiple comparisons in the statistical test. q-value is a parameter, which indicates for every gene how many p-values in the list of genes we should expect with a value less than this to be false positives. Usually, to control for false positives we take those genes that have q-value less than 5%.
+
+We normally need **normalization step** to normalize for sequencing depth and gene length (see RPKM), but DEseq does it automatically, we need to provide raw counts for input.
+
+**Power** = Pr (reject H0 | H1 is true)
+
+There are two ways to increase statistical power: to increase sample size n (the greater the sample size, the greater the power of the test), and to increase the significance level α of statistical test (the higher the significance level, the greater the power of the test). We cannot increase sample size because samples are already collected, so the best way to increase the power at the analysis stage of the experiment is to increase probability α
+
+> - If your expression results differ from those in the published article, why could it be?
+> - How do the different samples and replicates cluster together?
+
+Please see reflections on that below.
 
 
 
