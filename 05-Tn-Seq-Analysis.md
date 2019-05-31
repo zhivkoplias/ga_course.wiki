@@ -138,4 +138,205 @@ For transcript quantification, I will again use Htseq
 
 #### Differential-expression-analysis
 
+**Load libraries**
+
+`source("https://bioconductor.org/biocLite.R")`
+`library(DESeq2)`
+`library(apeglm)`
+`library(pheatmap)`
+`library(ggplot2)`
+
+**Load data**
+
+`directory <- "/home/erik/sweden/courses/2nd_semester/Genome_Analysis/ga_course/de_analysis/input-tables/htseq_counting_tnseq/htseq_counts/for-pca/"`
+`setwd("/home/erik/sweden/courses/2nd_semester/Genome_Analysis/ga_course/de_analysis/input-tables/htseq_counting_tnseq/htseq_counts/for-pca/")`
+
+`sampleFiles_Serum <- grep("Serum",list.files(directory),value=TRUE)`
+`sampleCondition_Serum <- sub("(.*Serum).*","\\1",sampleFiles_Serum)`
+`sampleTable_Serum <- data.frame(sampleName = sampleFiles_Serum,`
+                                `fileName = sampleFiles_Serum,`
+                                `condition = sampleCondition_Serum)`
+
+`sampleFiles_BH <- grep("BH",list.files(directory),value=TRUE)`
+`sampleCondition_BH <- sub("(.*BH).*","\\1",sampleFiles_BH)`
+`sampleTable_BH <- data.frame(sampleName = sampleFiles_BH,`
+                             `fileName = sampleFiles_BH,`
+                             `condition = sampleCondition_BH)`
+
+`sampleCondition <- c(sampleCondition_Serum, sampleCondition_BH)`
+
+`sampleTable <- merge(sampleTable_BH, sampleTable_Serum, all=TRUE)`
+
+`ddsHTSeq <- DESeqDataSetFromHTSeqCount(sampleTable = sampleTable,`
+                                       `directory = directory,`
+                                       `design= ~ condition)`
+
+**Pre-filtering**
+
+`keep <- rowSums(counts(ddsHTSeq)) >= 10`
+`ddsHTSeq <- ddsHTSeq[keep,]`
+`dds <- ddsHTSeq `
+
+**Choosing the reference condition**
+
+`dds$condition <- relevel(dds$condition, ref = "BH")`
+
+**DE Analysis**
+
+`dds <- dds[, dds$condition %in% c("Serum","BH") ]`
+`dds <- DESeq(dds)`
+`res <- results(dds)`
+`res`
+
+res <- results(dds, name="condition_Serum_vs_BH")
+res <- results(dds, contrast=c("condition","Serum","BH"))
+
+**Log fold change shrinkage for visualization and ranking**
+
+`resLFC <- lfcShrink(dds, coef="condition_Serum_vs_BH", type="apeglm")`
+`resOrdered <- resLFC[order(resLFC$padj),]`
+`resOrdered`
+
+`res05 <- results(dds, alpha=0.05)`
+`summary(res05)`
+`sum(res05$padj < 0.05, na.rm=TRUE)`
+
+**PCA on DE data**
+
+`rld <- rlogTransformation(dds, blind=TRUE)`
+
+`new_plot <- function (object, intgroup = "condition", ntop = 500, `
+                      `returnData = FALSE) `
+`{`
+  `rv <- rowVars(assay(object))`
+  `select <- order(rv, decreasing = TRUE)[seq_len(min(ntop, `
+                                                     `length(rv)))]`
+  `pca <- prcomp(t(assay(object)[select, ]))`
+  `percentVar <- pca$sdev^2/sum(pca$sdev^2)`
+  `if (!all(intgroup %in% names(colData(object)))) {`
+    `stop("the argument 'intgroup' should specify columns of colData(dds)")`
+  `}`
+  `intgroup.df <- as.data.frame(colData(object)[, intgroup, `
+                                               `drop = FALSE])`
+  `group <- if (length(intgroup) > 1) {`
+    `factor(apply(intgroup.df, 1, paste, collapse = ":"))`
+  `}`
+  `else {`
+    `colData(object)[[intgroup]]`
+  `}`
+  `d <- data.frame(PC1 = pca$x[, 1], PC2 = pca$x[, 2], group = group, `
+                  `intgroup.df, name = colnames(object))`
+  `if (returnData) {`
+    `attr(d, "percentVar") <- percentVar[1:2]`
+    `return(d)`
+  `}`
+  `ggplot(data = d, aes_string(x = "PC1", y = "PC2", color = "group")) + `
+    `ylim(-7, 7) +`
+    `theme_bw() +`
+    `geom_point(size = 5) + xlab(paste0("PC1: ", round(percentVar[1] * `
+                                                        `100), "% variance")) + ylab(paste0("PC2: ", round(percentVar[2] * `
+                                                                                                            `100), "% variance")) + coord_fixed()`
+`}`
+
+`new_plot(rld)`
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/de_analysis/tn-seq/PCA_DE_both_outliers.jpg.jpeg)
+
+As we can see our sample are no so well clustered together, as samples of RNA Seq. The variance between one of the not-inactivated by heat Serum samples and the rest Serum samples is not very tolerable. Let's exclude the outlier, repeat the analysis with DESeq2 and plot PCA again.
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/de_analysis/tn-seq/PCA_DE_with_Human_outlier.jpg.jpeg)
+
+As the total variance has changed, the disposition is different. Now we can see that another sample has quite different expression. Let's remove it as well.
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/de_analysis/tn-seq/PCA_on_DE_after_filtering.jpg.jpeg)
+
+Now it's better. 
+
+Let's look at the most variable genes.
+
+**Heat map**
+
+`rld <- rlog(dds)`
+`resultsdds <- results(dds)`
+
+
+`topVarGenes <- head(order(-rowVars(assay(rld))),20)`
+
+`mat = assay(rld)[ head(order(res$padj),20), ] # select the top 30 genes with the lowest padj`
+`mat = mat - rowMeans(mat) # Subtract the row means from each value`
+`df <- as.data.frame(colData(rld)[,"condition"])`
+`colnames(mat) <- c("BH-1","BH-2","BH-3","Serum-1","Serum-2","Serum-3","Serum-4")`
+`colnames(df) <- "Condition"`
+`rownames(df) <- colnames(mat)`
+
+`pheatmap(mat, annotation_col=df)`
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/de_analysis/tn-seq/Heat-map-Tn-Seq.jpeg)
+
+It looks much more interesting than RNA Seq variance between groups! Finally, let's plot MA plot with chosen filtering criteria (p-adj<0.05, LogFoldChange > 2 or 2 < LogFoldChange)
+
+**MA plot**
+
+`counts_table = counts( dds, normalized=TRUE )`
+
+`filtered_norm_counts<-counts_table[!rowSums(counts_table==0)>=7, ]`
+
+`filtered_norm_counts<-as.data.frame(filtered_norm_counts)`
+`GeneID<-rownames(filtered_norm_counts)`
+`filtered_norm_counts<-cbind(filtered_norm_counts,GeneID)`
+`dim(filtered_norm_counts)`
+`head(filtered_norm_counts)`
+
+`res_ordered<-res[order(res$padj),]`
+`GeneID<-rownames(res_ordered)`
+`res_ordered<-as.data.frame(res_ordered)`
+`res_genes<-cbind(res_ordered,GeneID)`
+`dim(res_genes)`
+`head(res_genes)`
+`dim(res_genes)`
+`res_genes_merged <- merge(res_genes,filtered_norm_counts,by=unique("GeneID"))`
+`dim(res_genes_merged)`
+`head(res_genes_merged)`
+`res_ordered<-res_genes_merged[order(res_genes_merged$padj),]`
+
+`plot(log2(res_ordered$baseMean), res_ordered$log2FoldChange, col=ifelse(res_ordered$padj < 0.05,`
+                                                                        `"red","gray67"),main="MA plot (padj<0.05)", xlab = "Mean of normalized counts (log2)", ylab = "Log fold change", xlim=c(2,18),pch=20,cex=1,ylim=c(-7,5.8))`
+`abline(h=c(-2,2), col="blue")`
+
+`resSig <- subset(res_ordered, padj<0.05)`
+
+`resSig = resSig[resSig$log2FoldChange > 2 | resSig$log2FoldChange < -2,]`
+
+`genes<-resSig$GeneID`
+`mygenes <- resSig[,]`
+`baseMean_mygenes <- mygenes[,"baseMean"]`
+`log2FoldChange_mygenes <- mygenes[,"log2FoldChange"]`
+`text(log2(baseMean_mygenes),log2FoldChange_mygenes,labels=genes,pos=1,cex=0.80, offset = 0.5,adj = c(0,0))`
+
+![](https://github.com/zhivkoplias/ga_course/blob/master/de_analysis/tn-seq/MA-Tn-Seq-final.jpeg)
+
+**Conclusion**
+_We identified 37 genes that significantly contributed to growth of E745 in human serum_
+
+I found 31 essential genes (27 with LogFoldChange > 2 or 2 < LogFoldChange), 16 go up, 15 go down. Most genes are related to purine metabolism genes (the same conclusion as in the paper), however, there are a few genes that participate in carbohydrate metabolism. One gene that is involved in carbohydrate uptake (**manZ_5**: part of hosphoenolpyruvate-dependent sugar phosphotransferase system) might be a good candidate for antibiotic targeting, as it is a membrane-associated protein, and a quite distant homolog in primates (huntingtin: 40% homology). The rest are listed below:
+
+dgaR_5	
+manZ_5	
+guaB	
+pyrF	
+purA	
+pyrK_1	
+pyrC	
+clsA_2	
+purD	
+brnQ_1	
+carB	
+gtaB_2	
+steT_1
+
+
+
+
+
+
 
